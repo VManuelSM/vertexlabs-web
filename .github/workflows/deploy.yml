@@ -40,8 +40,11 @@ jobs:
       - name: Compilar (prerender estático)
         run: pnpm build
 
+      # Sin cloudflare/wrangler-action: instala su propio wrangler con pnpm y pnpm 12 corta por
+      # los scripts de build de workerd (ERR_PNPM_IGNORED_BUILDS). npx resuelve con npm y no topa
+      # con esa regla. La versión va fijada para que el despliegue sea reproducible.
       - name: Desplegar
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.86.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
