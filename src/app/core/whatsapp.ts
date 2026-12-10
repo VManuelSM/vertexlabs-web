@@ -12,6 +12,16 @@ export const WHATSAPP_MESSAGES = {
     `Hola, hice el diagnóstico. Mi prioridad es ${focus} y me salió el plan ${plan}.`,
 } as const;
 
+/**
+ * El número para leerlo: `+52 282 168 0291`. Agrupa lada de país + 3 + 3 + 4 como se escribe en
+ * México; cualquier otra longitud se muestra tal cual, solo con el `+`.
+ */
+export const formatWhatsapp = (number: string): string => {
+  const digits = number.replace(/\D/g, '');
+  const parts = /^(52)(\d{3})(\d{3})(\d{4})$/.exec(digits);
+  return parts ? `+${parts.slice(1).join(' ')}` : `+${digits}`;
+};
+
 /** `https://wa.me/<número>?text=<mensaje>`, o `null` mientras no haya número. */
 export const whatsappUrl = (number: string | null, message: string): string | null =>
   number ? `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(message)}` : null;

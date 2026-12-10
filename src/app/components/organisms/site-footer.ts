@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { type Copy, tbd } from '@app/content/copy';
 import { SITE_CONFIG } from '@app/core/site-config';
+import { formatWhatsapp } from '@app/core/whatsapp';
 import { CopyText } from '../atoms/copy';
 import { Wrap } from '../atoms/layout';
 import { Logo } from '../atoms/logo';
@@ -80,7 +81,7 @@ export class SiteFooter {
 
   protected readonly whatsapp = computed<Copy>(() => {
     const n = this.site.whatsappNumber;
-    return n ? `+${n}` : tbd('[número]', 'Pendiente');
+    return n ? formatWhatsapp(n) : tbd('[número]', 'Pendiente');
   });
   protected readonly pendingEmail = tbd('hola@[dominio]', 'Pendiente');
   protected readonly legalName = computed<Copy>(

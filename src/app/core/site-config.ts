@@ -6,7 +6,7 @@ import { InjectionToken } from '@angular/core';
  */
 export interface SiteConfig {
   readonly name: string;
-  /** TODO(dato): número de WhatsApp Business, solo dígitos con lada de país (52…). */
+  /** Número de WhatsApp Business, solo dígitos con lada de país (52…). */
   readonly whatsappNumber: string | null;
   /** Correo de contacto con dominio propio. */
   readonly email: string | null;
@@ -33,7 +33,7 @@ export interface SiteConfig {
 
 export const SITE: SiteConfig = {
   name: 'Vertex Labs',
-  whatsappNumber: null,
+  whatsappNumber: '522821680291',
   email: 'hola@vertexlabs.mx',
   siteUrl: 'https://vertexlabs.mx',
   legalName: null,
