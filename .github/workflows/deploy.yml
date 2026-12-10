@@ -1,0 +1,47 @@
+# Publica el sitio en Cloudflare Workers. Solo desde main, como dice CLAUDE.md.
+# Secrets que necesita el repo: CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID.
+name: Desplegar en Cloudflare
+
+on:
+  push:
+    branches: [main]
+  # Permite republicar a mano desde la pestaña Actions sin un commit nuevo.
+  workflow_dispatch:
+
+# Si llegan dos pushes seguidos, gana el último: no se pisan dos despliegues.
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Las mismas revisiones que se corren a mano antes de subir. Si algo falla, no se publica.
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm check:design
+
+      - name: Compilar (prerender estático)
+        run: pnpm build
+
+      - name: Desplegar
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
