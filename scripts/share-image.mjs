@@ -25,8 +25,8 @@ const { ISOTYPE, LOGO_VIEWBOX, WORDMARK } = await import(
 const { SHARE } = await import(join(root, 'src/app/content/share.ts'));
 const tokens = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8');
 const dataUri = (path) =>
-  `data:image/jpeg;base64,${readFileSync(join(root, 'public', path)).toString('base64')}`;
-const [far, near] = SHARE.captures.map(dataUri);
+  `data:image/png;base64,${readFileSync(join(root, 'public', path)).toString('base64')}`;
+const illustration = dataUri(SHARE.illustration);
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const html = `<!doctype html>
@@ -63,24 +63,17 @@ p {
   line-height: var(--leading-snug);
   max-width: 30ch;
 }
+/* La ilustración es de trazo negro: va sobre blanco, igual que en el hero. */
 .figure {
-  position: relative;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--gradient-brand);
-}
-.phone {
-  position: absolute;
-  width: 216px;
-  border: 6px solid var(--brand-navy);
-  border-radius: var(--radius-lg);
-  background: var(--brand-navy);
+  background: var(--brand-white);
+  padding: var(--space-6);
   box-shadow: var(--shadow-md);
-  overflow: hidden;
 }
-.phone img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
-.far { left: var(--space-6); bottom: calc(var(--space-8) * -1); }
-.near { right: var(--space-6); top: var(--space-7); }
+.art { display: block; width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -94,8 +87,7 @@ p {
     </div>
   </div>
   <div class="figure">
-    <div class="phone far"><img src="${far}" alt=""></div>
-    <div class="phone near"><img src="${near}" alt=""></div>
+    <img class="art" src="${illustration}" alt="">
   </div>
 </body>
 </html>`;

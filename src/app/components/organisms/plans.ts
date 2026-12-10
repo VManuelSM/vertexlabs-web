@@ -18,7 +18,7 @@ import { Reveal } from '@app/core/motion';
       <div appWrap>
         <header appSectionHead>
           <p appEyebrow>Planes y precios</p>
-          <h2 appH2 id="planes-title">Precios claros, sin letras chiquitas.</h2>
+          <h2 appH2 id="planes-title">Precios claros, como nuestros servicios</h2>
           <p appLead>Precios en pesos mexicanos, más IVA. Facturamos.</p>
         </header>
         <div class="grid gap-6 md:grid-cols-3">
@@ -32,7 +32,7 @@ import { Reveal } from '@app/core/motion';
         >
           <p class="max-w-copy">
             <b>Después del lanzamiento:</b> mantenimiento, mejoras y soporte mes a mes, para que tu
-            sitio siga funcionando. Se cotiza según tu proyecto.
+            sitio siga funcionando. Se cotiza acorde a tus necesidades.
           </p>
           <a appLinkArrow appSection="diagnostico" appTrack="planes-no-se"
             >¿No sabes cuál elegir? Haz el diagnóstico</a

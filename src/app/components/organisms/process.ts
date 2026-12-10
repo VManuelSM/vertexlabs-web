@@ -32,6 +32,7 @@ const CHIP = {
               [number]="i + 1"
               [heading]="step.title"
               [text]="step.text"
+              [connected]="i < steps.length - 1"
             ></li>
           }
         </ol>

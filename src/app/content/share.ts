@@ -5,6 +5,6 @@
 export const SHARE = {
   title: 'Tu negocio, listo para vender en internet',
   description: 'Diagnóstico gratis en 3 minutos. Precios claros y un equipo real, desde Pachuca.',
-  /** Capturas del hero que se repiten en la imagen: la de atrás y la de enfrente. */
-  captures: ['/images/planifica-tu-vivienda.jpg', '/images/toastmasters-pachuca.jpg'],
+  /** La ilustración del hero, que se repite en la imagen para compartir. */
+  illustration: '/images/hero-negocio-online.png',
 } as const;

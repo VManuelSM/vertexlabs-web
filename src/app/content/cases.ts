@@ -12,11 +12,14 @@ export interface CaseStudy {
   readonly author: Copy;
   readonly url?: string;
   readonly image?: { readonly src: string; readonly alt: string };
+  /** Cuando todavía no hay captura: el logo del cliente sobre el degradado de marca. */
+  readonly logo?: {
+    readonly src: string;
+    readonly alt: string;
+    readonly width: number;
+    readonly height: number;
+  };
 }
-
-const PENDING_RESULT = tbd('[Dato con número]', 'Pendiente: dato con número');
-const PENDING_QUOTE = tbd('[Cita del cliente]', 'Pendiente');
-const PENDING_AUTHOR = tbd('[Nombre, cargo]', 'Pendiente');
 
 export const CASES: readonly CaseStudy[] = [
   {
@@ -24,10 +27,10 @@ export const CASES: readonly CaseStudy[] = [
     tag: 'Diseño de vivienda en línea',
     name: 'Planifica Tu Vivienda',
     challenge: tbd('Vender planos y cotizaciones a todo el país sin visitas presenciales.'),
-    done: 'Un sitio donde el cliente arma su proyecto en cuatro pasos y recibe su paquete arquitectónico.',
-    result: PENDING_RESULT,
-    quote: PENDING_QUOTE,
-    author: PENDING_AUTHOR,
+    done: 'Un sitio informativo con su guía paso a paso para construir tu casa.',
+    result: 'Más de 130 proyectos vendidos.',
+    quote: 'Fue muy rápido y me comprendieron, está hecho para mí.',
+    author: 'Jesús Zambrano, dueño',
     url: 'https://planificatuvivienda.com/',
     image: {
       src: '/images/planifica-tu-vivienda.jpg',
@@ -35,29 +38,37 @@ export const CASES: readonly CaseStudy[] = [
     },
   },
   {
-    id: 'toastmasters',
+    // TODO(dato): captura del sitio de Bambalinas y su URL pública.
+    id: 'bambalinas',
     tag: 'Club de oratoria',
-    name: 'Toastmasters Pachuca',
+    name: 'Bambalinas',
     challenge: tbd('Recibir visitantes nuevos y organizar a sus miembros.'),
     done: 'Un sitio con registro de visitantes y área de miembros, conectado a su programa de formación.',
-    result: PENDING_RESULT,
-    quote: PENDING_QUOTE,
-    author: PENDING_AUTHOR,
-    url: 'https://toastmasters-pachuca.web.app/',
-    image: {
-      src: '/images/toastmasters-pachuca.jpg',
-      alt: 'Portada del sitio de Toastmasters Pachuca en celular.',
+    result: '10 sesiones gestionadas con un sistema y corriendo.',
+    quote: 'Es maravilla.',
+    author: 'Carolina Valero, socia del club de oratoria',
+    logo: {
+      src: '/images/logo-bambalinas.png',
+      alt: 'Logo de Bambalinas',
+      width: 240,
+      height: 241,
     },
   },
   {
-    // TODO(dato): nombre real del despacho, reto, lo que hicimos, captura y permiso para mostrarlo.
-    id: 'despacho',
+    // TODO(dato): captura del sitio del despacho.
+    id: 'avila-vera',
     tag: 'Contabilidad',
-    name: tbd('[Despacho contable]'),
-    challenge: tbd('[Pendiente]', 'Pendiente'),
-    done: tbd('[Pendiente]', 'Pendiente'),
-    result: PENDING_RESULT,
-    quote: PENDING_QUOTE,
-    author: PENDING_AUTHOR,
+    name: 'Despacho contable Ávila Vera',
+    challenge: 'Contar con presencia en internet.',
+    done: 'Página web con blog de publicaciones.',
+    result: 'Más de 100 publicaciones sobre reformas fiscales.',
+    quote: 'Me ayuda mucho a comunicar con mis clientes.',
+    author: 'José Luis Ávila, director general',
+    logo: {
+      src: '/images/logo-avila-vera.png',
+      alt: 'Logo del Despacho contable Ávila Vera',
+      width: 240,
+      height: 275,
+    },
   },
 ];

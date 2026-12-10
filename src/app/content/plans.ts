@@ -1,4 +1,4 @@
-import { type Copy, tbd } from './copy';
+import { type Copy } from './copy';
 
 /*
  * Planes y precios: única fuente. Las tarjetas de planes, el resultado del diagnóstico, la línea del
@@ -21,7 +21,6 @@ export interface Plan {
   readonly badge?: string;
   readonly includes: readonly Copy[];
   readonly delivery: Copy;
-  readonly payment: Copy;
   readonly cta: string;
   readonly whatsapp: string;
   /** Aspecto de la tarjeta: la del centro es la destacada. */
@@ -35,13 +34,12 @@ export const PLANS: readonly Plan[] = [
     audience: 'El negocio que necesita verse profesional en internet.',
     price: 5900,
     includes: [
-      ['Sitio de ', tbd('[N]'), ' secciones'],
+      'Sitio de 6 secciones',
       'Botón de WhatsApp y formulario',
       'Diseño pensado para celular',
       'Revisión de tu diagnóstico con nosotros',
     ],
-    delivery: tbd('unas 2 semanas'),
-    payment: tbd('por confirmar'),
+    delivery: '2 semanas',
     cta: 'Quiero este plan',
     whatsapp: 'Hola, me interesa el plan Para empezar.',
     tone: 'light',
@@ -54,13 +52,12 @@ export const PLANS: readonly Plan[] = [
     badge: 'Recomendado si ya vendes',
     includes: [
       'Todo lo de Para empezar',
-      [tbd('[N]'), ' páginas de servicios'],
-      'Textos pensados para vender',
-      'Medición de visitas y mensajes',
-      ['Acompañamiento de ', tbd('[N]'), ' semanas'],
+      '5 páginas de servicios',
+      'Diagnóstico más robusto de tu negocio',
+      'Medición de visitas',
+      'Acompañamiento empresarial y de desarrollo por 3 semanas',
     ],
-    delivery: tbd('por confirmar'),
-    payment: tbd('por confirmar'),
+    delivery: 'a partir de 4 semanas',
     cta: 'Quiero este plan',
     whatsapp: 'Hola, me interesa el plan Para crecer.',
     tone: 'dark',
@@ -77,7 +74,6 @@ export const PLANS: readonly Plan[] = [
       'Automatización e inteligencia artificial aplicada',
     ],
     delivery: 'según alcance, en la propuesta',
-    payment: ['en mensualidades ', tbd('[número]')],
     cta: 'Cotizar mi proyecto',
     whatsapp: 'Hola, quiero cotizar un proyecto a la medida.',
     tone: 'sand',

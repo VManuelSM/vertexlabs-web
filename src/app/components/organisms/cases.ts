@@ -24,8 +24,17 @@ import { Reveal } from '@app/core/motion';
           }
         </div>
         <p appReveal class="mt-8 max-w-copy text-muted-foreground">
-          Además, creamos y operamos Kindu, nuestra propia app de finanzas personales. Lo que
-          aprendemos ahí lo aplicamos en tu proyecto.
+          Además, creamos y operamos
+          <img
+            class="inline-block h-6 w-auto align-text-bottom"
+            src="/images/logo-kindu.svg"
+            width="132"
+            height="49"
+            alt="Kindu"
+            loading="lazy"
+            decoding="async"
+          />, nuestra propia app de finanzas personales. Lo que aprendemos ahí lo aplicamos en tu
+          proyecto.
         </p>
       </div>
     </section>

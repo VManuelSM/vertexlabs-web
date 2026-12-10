@@ -64,6 +64,9 @@
   --color-steel: var(--brand-steel);
   --color-sand: var(--brand-sand);
   --color-surface: var(--surface-soft);
+  /* Verde de WhatsApp: solo el botón flotante, con el texto y el ícono en azul marino. */
+  --color-whatsapp: var(--brand-whatsapp);
+  --color-whatsapp-hover: var(--brand-whatsapp-dark);
 
   /* Tipografía. Good Timing (`font-brand`) solo en el logo y en el título del hero. */
   --font-brand: var(--font-brand);
@@ -273,6 +276,43 @@
   }
   &[data-demo~='hover']::after {
     opacity: 1;
+  }
+}
+
+/*
+ * Chip que llama la atención (el "Recomendado" del plan Para crecer): un aro que nace del chip y se
+ * desvanece hacia afuera. Solo `transform` y `opacity`; el ciclo es largo a propósito, para que
+ * acompañe en vez de parpadear. Con movimiento reducido no se dibuja.
+ */
+@utility pulse-ring {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 0 0 3px var(--color-action);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      animation: pulse-ring 2.4s var(--ease) infinite;
+    }
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
   }
 }
 

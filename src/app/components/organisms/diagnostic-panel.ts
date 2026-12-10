@@ -45,10 +45,10 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-white shadow-md md:grid-cols-3',
+      'grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-white shadow-md md:grid-cols-5',
   },
   template: `
-    <div class="min-w-0 p-6 sm:p-8 md:col-span-2 md:p-12">
+    <div class="min-w-0 p-6 sm:p-8 md:col-span-3 md:p-12">
       @if (result(); as r) {
         <div class="grid grid-cols-1 gap-6">
           <div class="grid animate-enter items-center gap-6 sm:grid-cols-5 md:block">
@@ -185,7 +185,7 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
       <p class="sr-only" aria-live="polite">{{ live() }}</p>
     </div>
     <aside
-      class="hidden content-center gap-2 border-l border-border bg-surface p-8 md:grid"
+      class="hidden content-center gap-4 border-l border-border bg-surface p-6 md:col-span-2 md:grid"
       aria-label="Tu radar en vivo"
     >
       <p class="font-bold">Tu radar</p>

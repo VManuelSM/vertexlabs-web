@@ -39,7 +39,16 @@ import { SectionLink } from '@app/core/current-path';
               }
             </li>
             <li>Pachuca, Hidalgo · Trabajamos con todo México</li>
-            <li>Redes: <app-copy [value]="socials" /></li>
+            <li>
+              Redes:
+              <a
+                class="text-white hover:underline"
+                [href]="site.facebookUrl"
+                target="_blank"
+                rel="noopener"
+                >Facebook</a
+              >
+            </li>
           </ul>
         </div>
         <div>
@@ -77,6 +86,4 @@ export class SiteFooter {
   protected readonly legalName = computed<Copy>(
     () => this.site.legalName ?? tbd('[razón social]', 'Pendiente'),
   );
-  /** TODO(dato): redes sociales oficiales. */
-  protected readonly socials = tbd('[cuáles]', 'Pendiente');
 }

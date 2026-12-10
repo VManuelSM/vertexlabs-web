@@ -26,6 +26,20 @@ import { Testimonial } from './testimonial';
           [alt]="image.alt"
         />
       </div>
+    } @else if (study.logo; as logo) {
+      <!-- TODO(dato): sustituir por la captura real del sitio cuando llegue. -->
+      <div class="relative isolate grid h-56 place-items-center rounded-t-md">
+        <app-brand-gradient live />
+        <img
+          class="block h-28 w-auto rounded-md bg-white p-4 object-contain shadow-md transition-transform duration-(--motion-base) group-hover/case:-translate-y-2 group-hover/case:scale-105"
+          [src]="logo.src"
+          [width]="logo.width"
+          [height]="logo.height"
+          [alt]="logo.alt"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     } @else {
       <div
         class="grid h-56 place-items-center rounded-t-md border-b-2 border-dashed border-input bg-surface p-4 text-center text-sm font-semibold text-muted-foreground"

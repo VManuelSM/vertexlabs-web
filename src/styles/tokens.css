@@ -38,7 +38,13 @@
   --color-focus:           var(--brand-navy);
   --color-focus-inverse:   var(--brand-sand);
   --color-error:           var(--brand-plum);   /* siempre con ícono y texto, nunca solo color */
-  --color-whatsapp:        var(--brand-navy);   /* el botón de WhatsApp usa la marca, no el verde */
+
+  /* WhatsApp: verde oficial de su manual (aprobado por Víctor, no está en el manual de marca).
+     Encima solo va azul marino (6.5:1); el blanco sobre este verde da 2:1 y no se usa. */
+  --brand-whatsapp:        #25D366;
+  --brand-whatsapp-dark:   #1EBE57;  /* el mismo verde más oscuro: azul marino encima = 5.2:1 */
+  --color-whatsapp:        var(--brand-whatsapp);
+  --color-whatsapp-hover:  var(--brand-whatsapp-dark);
 
   /* Degradado de marca (aproximación del manual: acero → marino → ciruela → rosa → arena).
      Solo en: banda de cierre, fondo de capturas, imagen para compartir, encabezado del portal.

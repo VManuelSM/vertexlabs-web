@@ -17,6 +17,8 @@ export interface SiteConfig {
   readonly siteUrl: string | null;
   /** TODO(dato): razón social para el pie y el aviso de privacidad. */
   readonly legalName: string | null;
+  /** Página oficial de Facebook. */
+  readonly facebookUrl: string;
   /**
    * TODO(dato): servicio de formularios (se elige con Víctor). Recibe un POST con JSON.
    * Sin él, el formulario muestra el estado de error en lugar de fingir que envió.
@@ -35,6 +37,7 @@ export const SITE: SiteConfig = {
   email: 'hola@vertexlabs.mx',
   siteUrl: 'https://vertexlabs.mx',
   legalName: null,
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61596390460854',
   leadEndpoint: null,
   shareImage: '/og-1200x630.jpg',
 };

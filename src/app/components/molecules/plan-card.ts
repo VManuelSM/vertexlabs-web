@@ -28,7 +28,7 @@ const TONES = {
     @let p = plan();
     <div class="grid gap-2">
       @if (p.badge) {
-        <span hlmBadge>{{ p.badge }}</span>
+        <span hlmBadge class="pulse-ring justify-self-start">{{ p.badge }}</span>
       }
       <h3 appH3>{{ p.name }}</h3>
       <p class="text-base text-muted-foreground on-dark:text-sand on-sand:text-navy">
@@ -45,7 +45,6 @@ const TONES = {
       class="grid gap-1 border-t border-border pt-4 text-sm on-dark:border-sand/30 on-dark:text-sand on-sand:border-navy/20"
     >
       <span><b>Entrega: </b><app-copy [value]="p.delivery" /></span>
-      <span><b>Pago: </b><app-copy [value]="p.payment" /></span>
     </div>
     <a
       hlmBtn

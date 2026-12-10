@@ -1,25 +1,23 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HlmButton } from '@ui/button';
 import { startingPrice } from '@app/content/plans';
 import { Parallax } from '@app/core/motion';
 import { TrackCta, WHATSAPP_MESSAGES, WhatsappLink } from '@app/core/whatsapp';
-import { BrandGradient } from '../atoms/brand-gradient';
 import { Icon } from '../atoms/icon';
 import { Wrap } from '../atoms/layout';
-import { PhoneFrame } from '../atoms/phone-frame';
 import { TextImports } from '../atoms/text';
 import { SectionLink } from '@app/core/current-path';
 
-/** Hero: etiqueta, H1 en Good Timing, subtítulo, dos acciones y dos capturas reales. */
+/** Hero: etiqueta, H1 en Good Timing, subtítulo, dos acciones y la ilustración de marca. */
 @Component({
   selector: 'app-hero',
   imports: [
     Parallax,
     SectionLink,
-    BrandGradient,
     HlmButton,
     Icon,
-    PhoneFrame,
+    NgOptimizedImage,
     TextImports,
     TrackCta,
     WhatsappLink,
@@ -42,30 +40,18 @@ import { SectionLink } from '@app/core/current-path';
               <app-icon name="chat" />Escríbenos por WhatsApp
             </a>
           </div>
-          <p appNote class="mt-4">Sin costo ni compromiso · Facturamos · {{ startingPrice }}</p>
+          <p appNote class="mt-4">Sin costo ni compromiso · {{ startingPrice }}</p>
         </div>
-        <figure
-          appParallax
-          class="relative isolate m-0 aspect-square overflow-hidden rounded-lg md:aspect-auto md:h-140"
-        >
-          <app-brand-gradient live />
-          <app-phone-frame
-            class="parallax-far absolute start-1/12 -bottom-1/12 w-11/25"
-            src="/images/planifica-tu-vivienda.jpg"
-            alt="Sitio de Planifica Tu Vivienda en un celular, con el título «Construye tu casa paso a paso y sin complicaciones»."
+        <!-- min-w-0: sin esto el ancho natural de la ilustración estira la columna de la rejilla. -->
+        <figure appParallax class="m-0 min-w-0">
+          <img
+            class="parallax-near mx-auto block h-auto w-full max-w-125"
+            ngSrc="/images/hero-negocio-online.png"
+            width="638"
+            height="612"
             priority
+            alt="Ilustración de trazo: una persona trabaja en su computadora portátil y levanta el pulgar, rodeada de un globo terráqueo, un carrito de compras y una gráfica que sube."
           />
-          <app-phone-frame
-            class="parallax-near absolute end-1/12 top-1/12 w-11/25"
-            src="/images/toastmasters-pachuca.jpg"
-            alt="Sitio de Toastmasters Pachuca en un celular, con el título «Voces con poder»."
-            priority
-          />
-          <figcaption
-            class="absolute end-4 bottom-4 max-w-2/5 rounded-sm bg-white px-3 py-2 text-xs leading-snug font-semibold text-navy shadow-md"
-          >
-            Proyectos reales: Planifica Tu Vivienda y Toastmasters Pachuca
-          </figcaption>
         </figure>
       </div>
     </section>

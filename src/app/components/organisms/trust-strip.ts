@@ -17,9 +17,21 @@ import { Reveal } from '@app/core/motion';
           <p class="mb-2 text-xs font-bold tracking-eyebrow text-muted-foreground uppercase">
             Negocios que ya trabajan con nosotros
           </p>
-          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">
-            @for (client of trust.clients; track $index) {
-              <li><app-copy [value]="client" /></li>
+          <ul class="flex flex-wrap items-center gap-x-8 gap-y-4">
+            @for (client of trust.clients; track client.src) {
+              <li class="flex">
+                <img
+                  class="block w-auto object-contain"
+                  [class.h-8]="client.wordmark"
+                  [class.h-12]="!client.wordmark"
+                  [src]="client.src"
+                  [width]="client.width"
+                  [height]="client.height"
+                  [alt]="client.alt"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
             }
           </ul>
         </div>
